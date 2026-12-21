@@ -1,0 +1,6 @@
+{
+  "name": "Al Quran Online Classes",
+  "description": "Learn the Holy Quran online from home with proper Tajweed, Noorani Qaida, Hifz, Islamic Studies, and Daily Duas through one-to-one classes with qualified male and female teachers worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

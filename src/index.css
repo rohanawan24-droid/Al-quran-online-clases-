@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Times New Roman", serif;
+
+  --color-emerald-deep: #0b3b2e;
+  --color-emerald-rich: #115240;
+  --color-emerald-pine: #072920;
+  --color-gold-luminous: #d4af37;
+  --color-gold-soft: #f5ebd0;
+  --color-gold-ink: #8a6518;
+  --color-canvas-warm: #f9faf7;
+  --color-ink-primary: #182420;
+  --color-ink-muted: #4f5f59;
+  --color-hairline: #e2e7e3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink-primary);
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle Islamic 8-point geometric star lattice patterns */
+.pattern-lattice-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B3B2E' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M36 6L44.5 27.5L66 36L44.5 44.5L36 66L27.5 44.5L6 36L27.5 27.5Z'/%3E%3Cpath d='M14.79 14.79L36 21L57.21 14.79L51 36L57.21 57.21L36 51L14.79 57.21L21 36Z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+.pattern-lattice-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.095' stroke-width='0.9'%3E%3Cpath d='M36 6L44.5 27.5L66 36L44.5 44.5L36 66L27.5 44.5L6 36L27.5 27.5Z'/%3E%3Cpath d='M14.79 14.79L36 21L57.21 14.79L51 36L57.21 57.21L36 51L14.79 57.21L21 36Z'/%3E%3Ccircle cx='36' cy='36' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Smooth fade-up entrance (compositor-only) */
+@keyframes settleIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-settle {
+  animation: settleIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-settle-delay-1 {
+  animation: settleIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-settle-delay-2 {
+  animation: settleIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-settle-delay-3 {
+  animation: settleIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
